@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MAFIYA | WINNERS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="nav">
+    <div class="logo">MAFIYA <span>ESPORTS</span></div>
+    <div class="nav-links"><a href="index.html">HOME</a><a href="winners.html" class="active">🏆 WINNERS</a></div>
+</div>
+<div class="container">
+    <h1 class="hero" style="color:gold; font-size: 50px; font-family:'Orbitron';">CHAMPIONS</h1>
+    <div id="winnerBody" class="winner-grid"></div>
+</div>
+<script>
+    const API = "https://script.google.com/macros/s/AKfycbwuUxYbIHTAhNxeCx2zAhyqII2l27huCkNDHQx8srLsjNFhRCMDYBRhRDDqpYYW_DXS/exec";
+    async function load() {
+        const r = await fetch(API); const d = await r.json();
+        const wb = document.getElementById('winnerBody'); wb.innerHTML = "";
+        d.master.slice(1).forEach(row => {
+            if(row[8] === "Win") {
+                wb.innerHTML += `<div class="win-card">👑<br><h2>${row[1]}</h2><p>${row[2]} CHAMPION</p></div>`;
+            }
+        });
+    }
+    load();
+</script>
+</body>
+</html>

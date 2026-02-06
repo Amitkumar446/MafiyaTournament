@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MAFIYA | ADMIN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh;">
+    <div id="loginBox" class="glass-card" style="width:300px; text-align:center;">
+        <h2 style="font-family:'Orbitron'; color:#bc13fe;">ADMIN LOGIN</h2>
+        <input type="password" id="passInput" placeholder="ACCESS CODE">
+        <button onclick="login()" class="main-btn">UNLOCK</button>
+    </div>
+
+    <div id="adminArea" style="display:none; width:90%; max-width:800px;">
+        <div class="glass-card">
+            <h2 style="font-family:'Orbitron';">COMMAND CENTER</h2>
+            <div class="grid">
+                <input type="number" id="slot" placeholder="SLOT">
+                <input type="text" id="tName" placeholder="TEAM NAME">
+                <select id="mode"><option>BR</option><option>CS</option></select>
+                <select id="status"><option>Verified</option><option>Win</option><option>Loss</option></select>
+                <input type="text" id="rId" placeholder="ROOM ID">
+                <input type="text" id="rPass" placeholder="PASS">
+                <input type="text" id="rTime" placeholder="TIME">
+                <input type="number" id="pts" placeholder="POINTS">
+            </div>
+            <button onclick="saveData()" class="main-btn">UPDATE SHEET</button>
+        </div>
+    </div>
+
+    <script>
+        const API = "https://script.google.com/macros/s/AKfycbwuUxYbIHTAhNxeCx2zAhyqII2l27huCkNDHQx8srLsjNFhRCMDYBRhRDDqpYYW_DXS/exec";
+        function login() {
+            const p = document.getElementById('passInput').value;
+            if(p === "Xknow" || p === "2877708378") {
+                document.getElementById('loginBox').style.display='none';
+                document.getElementById('adminArea').style.display='block';
+            } else { alert("WRONG PASS"); }
+        }
+        async function saveData() {
+            const d = {
+                action: "adminUpdate", slot: document.getElementById('slot').value,
+                name: document.getElementById('tName').value, mode: document.getElementById('mode').value,
+                id: document.getElementById('rId').value, pass: document.getElementById('rPass').value,
+                schedule: document.getElementById('rTime').value, pts: document.getElementById('pts').value,
+                status: document.getElementById('status').value
+            };
+            await fetch(API, {method:'POST', body:JSON.stringify(d), mode:'no-cors'});
+            alert("Updated!");
+        }
+    </script>
+</body>
+</html>
